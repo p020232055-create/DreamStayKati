@@ -1,0 +1,3946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamStay - Plataforma Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a2b3c;
+            --secondary: #ff6b6b;
+            --accent: #4ecdc4;
+            --light: #f7f9fc;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #3498db;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logos-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .logos-container img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-maps {
+            background: #4285F4;
+            color: white;
+        }
+        
+        .btn-maps:hover {
+            background: #3367D6;
+            transform: translateY(-3px);
+        }
+        
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: var(--radius);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-logo {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .hero-logo img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 30px;
+            max-width: 600px;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 30px 0;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e1e5eb;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+        
+        .search-filters {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--light);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Screen Navigation */
+        .screen-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 12px 20px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .nav-btn:hover:not(.active) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Screen Container */
+        .screen-container {
+            position: relative;
+            min-height: 600px;
+            margin-bottom: 50px;
+        }
+        
+        .screen {
+            display: none;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hotel List Styles */
+        .hotel-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .hotel-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hotel-rating {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--warning);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        
+        .favorite-btn.active {
+            color: var(--secondary);
+        }
+        
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .hotel-info {
+            padding: 20px;
+        }
+        
+        .hotel-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hotel-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        
+        .hotel-feature {
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .hotel-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #666;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        /* Room Status Styles */
+        .room-status-container {
+            margin-top: 30px;
+        }
+        
+        .room-status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .status-legend {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .status-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+        
+        .available {
+            background: var(--success);
+        }
+        
+        .occupied {
+            background: var(--secondary);
+        }
+        
+        .pending {
+            background: var(--warning);
+        }
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .room-status-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .room-status-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .room-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .room-type {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .room-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Restaurant Styles */
+        .restaurant-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .restaurant-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .restaurant-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .delivery-time {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .restaurant-info {
+            padding: 20px;
+        }
+        
+        .restaurant-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Order Process Styles */
+        .order-process {
+            margin-top: 30px;
+        }
+        
+        .order-step {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .order-step h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hotel-selection, .delivery-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .hotel-option, .delivery-option {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .hotel-option:hover, .delivery-option:hover {
+            background: #e1e5eb;
+        }
+        
+        .hotel-option.selected, .delivery-option.selected {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .delivery-timer {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .timer {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        
+        /* Cart Styles */
+        .cart-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            width: 300px;
+            z-index: 100;
+            display: none;
+        }
+        
+        .cart-container.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            text-align: right;
+        }
+        
+        /* Delivery Styles */
+        .delivery-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .delivery-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .delivery-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .delivery-card.selected {
+            border: 3px solid var(--success);
+            transform: scale(1.05);
+        }
+        
+        .delivery-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--accent);
+        }
+        
+        .delivery-rating {
+            color: var(--warning);
+            margin: 10px 0;
+        }
+        
+        /* Menu Styles */
+        .menu-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .menu-category {
+            margin-bottom: 30px;
+        }
+        
+        .menu-category h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-items {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .menu-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-info h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .item-price {
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0 15px;
+            font-size: 1.1rem;
+        }
+        
+        .add-to-cart {
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .add-to-cart:hover {
+            background: #27ae60;
+            transform: scale(1.1);
+        }
+        
+        /* Booking Styles */
+        .booking-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5eb;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+        
+        /* Services Styles */
+        .service-request {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .service-request.requested {
+            border-left: 5px solid var(--success);
+        }
+        
+        .service-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .service-timer {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        /* Expenses Styles */
+        .expenses-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+        
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .expense-total {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--primary);
+            text-align: right;
+            color: var(--secondary);
+        }
+        
+        /* Taxi Styles */
+        .taxi-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .taxi-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .taxi-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .taxi-card.selected {
+            border: 3px solid var(--success);
+        }
+        
+        .taxi-driver-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--accent);
+        }
+        
+        .taxi-eta {
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+        
+        .license-info {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Location Styles */
+        .location-info {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .location-timer {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-left: auto;
+        }
+        
+        /* Full Screen Modal */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 3000;
+        }
+        
+        .fullscreen-header {
+            padding: 15px 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .fullscreen-content {
+            height: calc(100% - 60px);
+            width: 100%;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: var(--radius) var(--radius) 0 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .notification.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Notifications Panel */
+        .notifications-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .notifications-panel.active {
+            display: block;
+        }
+        
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .notification-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 5px;
+        }
+        
+        .close-panel:hover {
+            color: var(--secondary);
+        }
+        
+        /* Help Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .screen-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .rooms-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .cart-container {
+                position: fixed;
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                border-radius: var(--radius) var(--radius) 0 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .screen {
+                padding: 20px;
+            }
+            
+            .hotel-list, .room-list, .restaurant-list, .delivery-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="stay.png" alt="DreamStay Logo">
+                    <span>DreamStay</span>
+                </div>
+                <div class="logos-container">
+                    <img src="lobos.png" alt="Lobos Logo">
+                    <img src="cobaej.png" alt="COBAEJ Logo">
+                </div>
+                <div class="nav-links">
+                    <a href="#" id="home-link"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="#" id="explore-link"><i class="fas fa-search"></i> Explorar</a>
+                    <a href="#" id="favorites-link"><i class="fas fa-heart"></i> Favoritos</a>
+                    <a href="#" id="help-link"><i class="fas fa-question-circle"></i> Ayuda</a>
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-secondary" id="cart-toggle">
+                        <i class="fas fa-shopping-cart"></i> Carrito (<span id="cart-count">0</span>)
+                    </button>
+                    <button class="btn btn-primary" id="notifications-btn"><i class="fas fa-bell"></i> Notificaciones</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carrito de compras -->
+    <div class="cart-container" id="cart">
+        <h3><i class="fas fa-shopping-cart"></i> Tu Pedido</h3>
+        <div id="cart-items"></div>
+        <div class="cart-total">Total: $<span id="cart-total">0</span></div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" id="checkout-btn">
+            <i class="fas fa-credit-card"></i> Pagar Ahora
+        </button>
+    </div>
+
+    <!-- Panel de Notificaciones -->
+    <div class="notifications-panel" id="notifications-panel">
+        <div class="notifications-header">
+            <h2><i class="fas fa-bell"></i> Tus Notificaciones</h2>
+            <button class="close-panel" id="close-notifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="notifications-list">
+            <!-- Las notificaciones se generarán dinámicamente aquí -->
+        </div>
+    </div>
+
+    <!-- Modal de Ayuda -->
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-help">&times;</button>
+            <h2><i class="fas fa-question-circle"></i> Acerca de DreamStay</h2>
+            <p>DreamStay es una plataforma integral de reservas de hoteles en Talpa de Allende que te permite:</p>
+            <ul style="margin: 15px 0; padding-left: 20px;">
+                <li>Explorar y reservar hoteles exclusivos</li>
+                <li>Ver detalles completos de habitaciones</li>
+                <li>Pedir comida de restaurantes locales</li>
+                <li>Seleccionar repartidores para entregas</li>
+                <li>Gestionar tu estancia en tiempo real</li>
+            </ul>
+            <p>¡Disfruta de una experiencia única de hospedaje con todos los servicios que necesitas!</p>
+        </div>
+    </div>
+
+    <!-- Google Maps Modal -->
+    <div class="fullscreen-modal" id="maps-modal">
+        <div class="fullscreen-header">
+            <h2>Google Maps - Ubicación del Hotel</h2>
+            <span class="close-modal" id="close-maps-modal">&times;</span>
+        </div>
+        <div class="fullscreen-content">
+            <iframe id="maps-frame" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-logo">
+                <img src="stay.png" alt="DreamStay Logo">
+            </div>
+            <div class="hero-content">
+                <h1>Descubre Talpa de Allende</h1>
+                <p>Encuentra los mejores hoteles y disfruta de una experiencia única en este mágico pueblo</p>
+                <button class="btn btn-primary" id="explore-btn"><i class="fas fa-search"></i> Explorar Hoteles</button>
+            </div>
+        </section>
+
+        <!-- Búsqueda y Filtros -->
+        <div class="search-section">
+            <h3><i class="fas fa-search"></i> Buscar Hoteles</h3>
+            <div class="search-box">
+                <input type="text" class="search-input" id="hotel-search" placeholder="Buscar por nombre, características...">
+                <button class="btn btn-primary" id="search-btn">Buscar</button>
+            </div>
+            <div class="search-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="wifi">WiFi</button>
+                <button class="filter-btn" data-filter="pool">Alberca</button>
+                <button class="filter-btn" data-filter="parking">Estacionamiento</button>
+                <button class="filter-btn" data-filter="gym">Gimnasio</button>
+                <button class="filter-btn" data-filter="spa">Spa</button>
+                <button class="filter-btn" data-filter="breakfast">Desayuno</button>
+            </div>
+        </div>
+
+        <div class="screen-nav">
+            <button class="nav-btn active" data-screen="hotel-list">
+                <i class="fas fa-list"></i> Lista de Hoteles
+            </button>
+            <button class="nav-btn" data-screen="hotel-detail">
+                <i class="fas fa-info-circle"></i> Detalle del Hotel
+            </button>
+            <button class="nav-btn" data-screen="booking">
+                <i class="fas fa-calendar-check"></i> Sistema de Reserva
+            </button>
+            <button class="nav-btn" data-screen="occupied">
+                <i class="fas fa-bed"></i> Habitación Ocupada
+            </button>
+            <button class="nav-btn" data-screen="food">
+                <i class="fas fa-utensils"></i> Pedir Comida
+            </button>
+            <button class="nav-btn" data-screen="delivery">
+                <i class="fas fa-motorcycle"></i> Repartidores
+            </button>
+        </div>
+
+        <div class="screen-container">
+            <!-- Pantalla 1: Lista de Hoteles -->
+            <div class="screen active" id="hotel-list">
+                <h2><i class="fas fa-hotel"></i> Hoteles Disponibles en Talpa de Allende</h2>
+                <p>Encuentra el alojamiento perfecto para tu estancia</p>
+                
+                <div class="hotel-list">
+                    <!-- Hotel Real Posada -->
+                    <div class="hotel-card" data-hotel="real-posada" data-features="wifi,parking,breakfast,spa">
+                        <div class="hotel-image" style="background-image: url('posada.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.6
+                            </div>
+                            <button class="favorite-btn" data-hotel="real-posada">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-building"></i> Hotel Real Posada</h3>
+                            <p>Ubicado en el corazón de Talpa, ofrece comodidad y tradición.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                                <span class="hotel-feature">Spa</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 30 habitaciones</span>
+                                <span class="price">Desde $650</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel Real Posada, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="real-posada">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Real San Jose -->
+                    <div class="hotel-card" data-hotel="real-san-jose" data-features="wifi,parking,breakfast,pool,gym,spa">
+                        <div class="hotel-image" style="background-image: url('jose.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.7
+                            </div>
+                            <button class="favorite-btn" data-hotel="real-san-jose">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-building"></i> Hotel Real San Jose</h3>
+                            <p>Elegante hotel con vistas espectaculares y servicios de lujo.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                                <span class="hotel-feature">Alberca</span>
+                                <span class="hotel-feature">Gimnasio</span>
+                                <span class="hotel-feature">Spa</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 30 habitaciones</span>
+                                <span class="price">Desde $700</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel Real San Jose, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="real-san-jose">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Providencia -->
+                    <div class="hotel-card" data-hotel="providencia" data-features="wifi,parking,breakfast">
+                        <div class="hotel-image" style="background-image: url('providencia.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.4
+                            </div>
+                            <button class="favorite-btn" data-hotel="providencia">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-building"></i> Hotel Providencia</h3>
+                            <p>Ambiente familiar y servicio cálido para una estancia agradable.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 25 habitaciones</span>
+                                <span class="price">Desde $450</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel Providencia, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="providencia">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Diamante -->
+                    <div class="hotel-card" data-hotel="diamante" data-features="wifi,parking,breakfast,pool,spa">
+                        <div class="hotel-image" style="background-image: url('diamante.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.5
+                            </div>
+                            <button class="favorite-btn" data-hotel="diamante">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-gem"></i> Hotel Diamante</h3>
+                            <p>Brillo y elegancia en cada detalle para una experiencia premium.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                                <span class="hotel-feature">Alberca</span>
+                                <span class="hotel-feature">Spa</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 28 habitaciones</span>
+                                <span class="price">Desde $850</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel Diamante, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="diamante">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Arboledas -->
+                    <div class="hotel-card" data-hotel="arboledas" data-features="wifi,parking,breakfast,pool">
+                        <div class="hotel-image" style="background-image: url('arboledas.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.3
+                            </div>
+                            <button class="favorite-btn" data-hotel="arboledas">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-tree"></i> Hotel Arboledas</h3>
+                            <p>Rodeado de naturaleza para una estancia tranquila y relajante.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                                <span class="hotel-feature">Alberca</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 30 habitaciones</span>
+                                <span class="price">Desde $600</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel Arboledas, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="arboledas">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel El Paraiso -->
+                    <div class="hotel-card" data-hotel="paraiso" data-features="wifi,parking,breakfast,pool,gym">
+                        <div class="hotel-image" style="background-image: url('paraiso.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.6
+                            </div>
+                            <button class="favorite-btn" data-hotel="paraiso">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-umbrella-beach"></i> Hotel El Paraiso</h3>
+                            <p>Un verdadero paraíso con todas las comodidades modernas.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                                <span class="hotel-feature">Alberca</span>
+                                <span class="hotel-feature">Gimnasio</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 30 habitaciones</span>
+                                <span class="price">Desde $750</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel El Paraiso, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="paraiso">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hospedaje Pedregal -->
+                    <div class="hotel-card" data-hotel="pedregal" data-features="wifi,parking">
+                        <div class="hotel-image" style="background-image: url('pedregal.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.2
+                            </div>
+                            <button class="favorite-btn" data-hotel="pedregal">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-mountain"></i> Hospedaje Pedregal</h3>
+                            <p>Acogedor hospedaje con encanto rústico y vistas impresionantes.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 20 habitaciones</span>
+                                <span class="price">Desde $350</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hospedaje Pedregal, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="pedregal">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Neftalí -->
+                    <div class="hotel-card" data-hotel="neftali" data-features="wifi,parking,breakfast,pool">
+                        <div class="hotel-image" style="background-image: url('neftaly.png')">
+                            <div class="hotel-rating">
+                                <i class="fas fa-star"></i> 4.4
+                            </div>
+                            <button class="favorite-btn" data-hotel="neftali">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name"><i class="fas fa-star"></i> Hotel Neftalí</h3>
+                            <p>Comodidad y servicio excepcional en un ambiente familiar.</p>
+                            <div class="hotel-features">
+                                <span class="hotel-feature">WiFi Gratis</span>
+                                <span class="hotel-feature">Estacionamiento</span>
+                                <span class="hotel-feature">Desayuno</span>
+                                <span class="hotel-feature">Alberca</span>
+                            </div>
+                            <div class="hotel-details">
+                                <span><i class="fas fa-bed"></i> 30 habitaciones</span>
+                                <span class="price">Desde $550</span>
+                            </div>
+                            <button class="btn btn-maps" style="margin-top: 10px; width: 100%;" onclick="openMaps('Hotel Neftalí, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                            <button class="btn btn-primary view-rooms-btn" style="margin-top: 10px; width: 100%;" data-hotel="neftali">
+                                <i class="fas fa-door-open"></i> Ver Habitaciones
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla 2: Detalle del Hotel con Habitaciones -->
+            <div class="screen" id="hotel-detail">
+                <h2 id="current-hotel-name"><i class="fas fa-info-circle"></i> Hotel Real San Jose</h2>
+                <p id="current-hotel-description">Descubre nuestras exclusivas habitaciones y servicios</p>
+                
+                <div class="room-status-container">
+                    <div class="room-status-header">
+                        <h3><i class="fas fa-door-open"></i> Estado de Habitaciones</h3>
+                        <div class="status-legend">
+                            <div class="status-item">
+                                <div class="status-color available"></div>
+                                <span>Disponible</span>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-color occupied"></div>
+                                <span>Ocupada</span>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-color pending"></div>
+                                <span>Pendiente</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rooms-grid" id="rooms-container">
+                        <!-- Las habitaciones se generarán dinámicamente aquí -->
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3><i class="fas fa-concierge-bell"></i> Servicios del Hotel</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center;">
+                            <i class="fas fa-clock" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;"></i>
+                            <h4>Recepción 24 horas</h4>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center;">
+                            <i class="fas fa-bell" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;"></i>
+                            <h4>Room service hasta 11:00 PM</h4>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center;">
+                            <i class="fas fa-tshirt" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;"></i>
+                            <h4>Lavandería express</h4>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center;">
+                            <i class="fas fa-map-marked-alt" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;"></i>
+                            <h4>Tours guiados</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla 3: Sistema de Reserva -->
+            <div class="screen" id="booking">
+                <h2><i class="fas fa-calendar-check"></i> Sistema de Reserva</h2>
+                <p>Completa tus datos para reservar tu habitación</p>
+                
+                <div class="booking-form">
+                    <div class="form-group">
+                        <label for="booking-hotel">Hotel Seleccionado</label>
+                        <input type="text" class="form-control" id="booking-hotel" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="booking-room">Habitación Seleccionada</label>
+                        <input type="text" class="form-control" id="booking-room" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guest-name">Nombre Completo</label>
+                        <input type="text" class="form-control" id="guest-name" placeholder="Ingresa tu nombre completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guest-email">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="guest-email" placeholder="Ingresa tu correo electrónico">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guest-phone">Teléfono</label>
+                        <input type="tel" class="form-control" id="guest-phone" placeholder="Ingresa tu número de teléfono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkin-date">Fecha de Check-in</label>
+                        <input type="date" class="form-control" id="checkin-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkout-date">Fecha de Check-out</label>
+                        <input type="date" class="form-control" id="checkout-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="special-requests">Solicitudes Especiales</label>
+                        <textarea class="form-control" id="special-requests" rows="3" placeholder="Alergias, preferencias alimenticias, etc."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="confirm-booking" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                        <i class="fas fa-check-circle"></i> Confirmar Reserva
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pantalla 4: Habitación Ocupada -->
+            <div class="screen" id="occupied">
+                <h2><i class="fas fa-bed"></i> Mi Habitación Ocupada</h2>
+                <p>Gestiona tu estancia actual y servicios adicionales</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 30px;">
+                    <div style="background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                        <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-info-circle" style="color: var(--info);"></i> Información de la Reserva
+                        </h3>
+                        <div id="current-reservation-info">
+                            <p>No tienes una reserva activa actualmente.</p>
+                        </div>
+                        <div id="room-timer-container" style="display: none; margin-top: 20px; padding: 15px; background: var(--light); border-radius: var(--radius); text-align: center;">
+                            <h4><i class="fas fa-clock"></i> Tiempo Restante en tu Habitación</h4>
+                            <div id="room-timer" style="font-size: 2rem; font-weight: bold; color: var(--secondary); margin: 10px 0;"></div>
+                            <p>Tu habitación estará disponible hasta la fecha de check-out</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                        <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-concierge-bell" style="color: var(--secondary);"></i> Servicios Adicionales
+                        </h3>
+                        <div id="services-container">
+                            <!-- Los servicios se generarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botón de Taxi -->
+                <div style="margin-top: 30px; background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                    <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-car" style="color: var(--info);"></i> Servicio de Taxi
+                    </h3>
+                    <button class="btn btn-primary" id="show-taxi-btn" style="margin-bottom: 20px;">
+                        <i class="fas fa-taxi"></i> Solicitar Taxi
+                    </button>
+                    <div class="taxi-options" id="taxi-options" style="display: none;">
+                        <!-- Las opciones de taxi se generarán dinámicamente aquí -->
+                    </div>
+                </div>
+                
+                <!-- Gastos de la Estancia -->
+                <div class="expenses-container" style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-receipt" style="color: var(--warning);"></i> Gastos de tu Estancia
+                    </h3>
+                    <div id="expenses-list">
+                        <!-- Los gastos se generarán dinámicamente aquí -->
+                    </div>
+                    <div class="expense-total" id="expense-total">
+                        Total: $0
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla 5: Pedir Comida -->
+            <div class="screen" id="food">
+                <h2><i class="fas fa-utensils"></i> Restaurantes Asociados Cercanos</h2>
+                <p>Pide comida directamente a tu habitación</p>
+                
+                <div class="restaurant-list">
+                    <!-- Restaurante El Herradero -->
+                    <div class="restaurant-card" data-restaurant="herradero">
+                        <div class="restaurant-image" style="background-image: url('herraderocomida.png')">
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> 25-35 min
+                            </div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Restaurant El Herradero</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 1.2 km - Especialidad: Carnes</p>
+                            <div class="location-info">
+                                <i class="fas fa-location-arrow"></i>
+                                <span>A 1.2 km de tu ubicación</span>
+                                <span class="location-timer">25 min</span>
+                            </div>
+                            <button class="btn btn-primary view-menu-btn" style="margin-top: 15px;" data-restaurant="herradero">Ver Menú</button>
+                            <button class="btn btn-maps" style="margin-top: 5px; width: 100%;" onclick="openMaps('Restaurant El Herradero, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- La Casona De Chonita -->
+                    <div class="restaurant-card" data-restaurant="casona">
+                        <div class="restaurant-image" style="background-image: url('chonitacomida.png')">
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> 15-25 min
+                            </div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">La Casona De Chonita</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 0.8 km - Comida tradicional</p>
+                            <div class="location-info">
+                                <i class="fas fa-location-arrow"></i>
+                                <span>A 0.8 km de tu ubicación</span>
+                                <span class="location-timer">15 min</span>
+                            </div>
+                            <button class="btn btn-primary view-menu-btn" style="margin-top: 15px;" data-restaurant="casona">Ver Menú</button>
+                            <button class="btn btn-maps" style="margin-top: 5px; width: 100%;" onclick="openMaps('La Casona De Chonita, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Birrieria El Famoso Zurdo -->
+                    <div class="restaurant-card" data-restaurant="birrieria">
+                        <div class="restaurant-image" style="background-image: url('zurdocomida.png')">
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> 30-40 min
+                            </div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Birrieria El Famoso Zurdo</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 1.8 km - Birria especial</p>
+                            <div class="location-info">
+                                <i class="fas fa-location-arrow"></i>
+                                <span>A 1.8 km de tu ubicación</span>
+                                <span class="location-timer">35 min</span>
+                            </div>
+                            <button class="btn btn-primary view-menu-btn" style="margin-top: 15px;" data-restaurant="birrieria">Ver Menú</button>
+                            <button class="btn btn-maps" style="margin-top: 5px; width: 100%;" onclick="openMaps('Birrieria El Famoso Zurdo, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Casa Allende -->
+                    <div class="restaurant-card" data-restaurant="allende">
+                        <div class="restaurant-image" style="background-image: url('allendecomida.png')">
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> 20-30 min
+                            </div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Casa Allende</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 1.0 km - Cocina internacional</p>
+                            <div class="location-info">
+                                <i class="fas fa-location-arrow"></i>
+                                <span>A 1.0 km de tu ubicación</span>
+                                <span class="location-timer">20 min</span>
+                            </div>
+                            <button class="btn btn-primary view-menu-btn" style="margin-top: 15px;" data-restaurant="allende">Ver Menú</button>
+                            <button class="btn btn-maps" style="margin-top: 5px; width: 100%;" onclick="openMaps('Casa Allende, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Restaurant Casa Grande -->
+                    <div class="restaurant-card" data-restaurant="grande">
+                        <div class="restaurant-image" style="background-image: url('grande.png')">
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> 25-35 min
+                            </div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Restaurant Casa Grande</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 1.5 km - Gourmet</p>
+                            <div class="location-info">
+                                <i class="fas fa-location-arrow"></i>
+                                <span>A 1.5 km de tu ubicación</span>
+                                <span class="location-timer">25 min</span>
+                            </div>
+                            <button class="btn btn-primary view-menu-btn" style="margin-top: 15px;" data-restaurant="grande">Ver Menú</button>
+                            <button class="btn btn-maps" style="margin-top: 5px; width: 100%;" onclick="openMaps('Restaurant Casa Grande, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- La Burrita -->
+                    <div class="restaurant-card" data-restaurant="burrita">
+                        <div class="restaurant-image" style="background-image: url('burritacomida.png')">
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> 15-20 min
+                            </div>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">La Burrita</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 0.5 km - Comida rápida</p>
+                            <div class="location-info">
+                                <i class="fas fa-location-arrow"></i>
+                                <span>A 0.5 km de tu ubicación</span>
+                                <span class="location-timer">12 min</span>
+                            </div>
+                            <button class="btn btn-primary view-menu-btn" style="margin-top: 15px;" data-restaurant="burrita">Ver Menú</button>
+                            <button class="btn btn-maps" style="margin-top: 5px; width: 100%;" onclick="openMaps('La Burrita, Talpa de Allende')">
+                                <i class="fas fa-map-marker-alt"></i> Ver en Maps
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menús de Restaurantes -->
+                <div class="menu-container" id="menu-herradero" style="display: none;">
+                    <h3><i class="fas fa-utensils"></i> Menú - Restaurant El Herradero</h3>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-drumstick-bite"></i> Carnes</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Arrachera marinada</h4>
+                                    <p>250g de carne acompañada de frijoles guisados, guacamole con totopos, chile toreado relleno y quesadilla</p>
+                                </div>
+                                <div class="item-price">$220</div>
+                                <button class="add-to-cart" data-name="Arrachera marinada" data-price="220"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Fajitas de Arrachera</h4>
+                                    <p>Acompañadas de frijoles guisados, guacamole con totopos, chile güero, panela y chorizo</p>
+                                </div>
+                                <div class="item-price">$205</div>
+                                <button class="add-to-cart" data-name="Fajitas de Arrachera" data-price="205"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Platillo Herradero</h4>
+                                    <p>Bistec de res encebollado acompañado de chilaquiles con queso, frijoles guisados, jocoque y guacamole con totopos</p>
+                                </div>
+                                <div class="item-price">$160</div>
+                                <button class="add-to-cart" data-name="Platillo Herradero" data-price="160"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Costillas BBQ</h4>
+                                    <p>Costillas de cerdo bañadas en salsa barbacoa, acompañadas de papas a la francesa y ensalada</p>
+                                </div>
+                                <div class="item-price">$180</div>
+                                <button class="add-to-cart" data-name="Costillas BBQ" data-price="180"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Filete Mignon</h4>
+                                    <p>Corte premium de res, acompañado de puré de papa y vegetales al vapor</p>
+                                </div>
+                                <div class="item-price">$250</div>
+                                <button class="add-to-cart" data-name="Filete Mignon" data-price="250"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Parrillada para dos</h4>
+                                    <p>Variedad de cortes de carne, chorizo, costillas y pollo, acompañados de guarniciones</p>
+                                </div>
+                                <div class="item-price">$450</div>
+                                <button class="add-to-cart" data-name="Parrillada para dos" data-price="450"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Bistec a la Tampiqueña</h4>
+                                    <p>Bistec de res con enchiladas, guacamole, frijoles y quesadilla</p>
+                                </div>
+                                <div class="item-price">$190</div>
+                                <button class="add-to-cart" data-name="Bistec a la Tampiqueña" data-price="190"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Carne Asada</h4>
+                                    <p>Corte de res asado al carbón, acompañado de cebollitas cambray y guacamole</p>
+                                </div>
+                                <div class="item-price">$210</div>
+                                <button class="add-to-cart" data-name="Carne Asada" data-price="210"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chuleta de Cerdo</h4>
+                                    <p>Chuleta de cerdo a la plancha con salsa de champiñones y puré de papa</p>
+                                </div>
+                                <div class="item-price">$175</div>
+                                <button class="add-to-cart" data-name="Chuleta de Cerdo" data-price="175"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pollo a la Plancha</h4>
+                                    <p>Pechuga de pollo a la plancha con vegetales salteados y arroz</p>
+                                </div>
+                                <div class="item-price">$150</div>
+                                <button class="add-to-cart" data-name="Pollo a la Plancha" data-price="150"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-fish"></i> Mariscos</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Camarones al gusto</h4>
+                                    <p>Al ajillo, diabla, empanizados, mojo de ajo o a la plancha - acompañados de ensalada y espagueti verde</p>
+                                </div>
+                                <div class="item-price">$185</div>
+                                <button class="add-to-cart" data-name="Camarones al gusto" data-price="185"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Camarones a la cucaracha</h4>
+                                    <p>Con cáscara</p>
+                                </div>
+                                <div class="item-price">$185</div>
+                                <button class="add-to-cart" data-name="Camarones a la cucaracha" data-price="185"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pescado zarandeado</h4>
+                                    <p>Pescado entero zarandeado al carbón, acompañado de salsa especial, cebolla asada y tortillas</p>
+                                </div>
+                                <div class="item-price">$220</div>
+                                <button class="add-to-cart" data-name="Pescado zarandeado" data-price="220"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Ceviche mixto</h4>
+                                    <p>Camarón, pulpo y pescado marinados en limón con verduras frescas</p>
+                                </div>
+                                <div class="item-price">$150</div>
+                                <button class="add-to-cart" data-name="Ceviche mixto" data-price="150"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Coctel de camarón</h4>
+                                    <p>Camarones en salsa coctelera con aguacate, cebolla y cilantro</p>
+                                </div>
+                                <div class="item-price">$120</div>
+                                <button class="add-to-cart" data-name="Coctel de camarón" data-price="120"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pulpo a la gallega</h4>
+                                    <p>Pulpo cocido con papas, aceite de oliva y pimentón</p>
+                                </div>
+                                <div class="item-price">$195</div>
+                                <button class="add-to-cart" data-name="Pulpo a la gallega" data-price="195"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Filete de pescado empanizado</h4>
+                                    <p>Filete de pescado empanizado con papas fritas y ensalada</p>
+                                </div>
+                                <div class="item-price">$140</div>
+                                <button class="add-to-cart" data-name="Filete de pescado empanizado" data-price="140"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Mariscada para dos</h4>
+                                    <p>Variedad de mariscos en salsa especial, acompañados de arroz y tostadas</p>
+                                </div>
+                                <div class="item-price">$380</div>
+                                <button class="add-to-cart" data-name="Mariscada para dos" data-price="380"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Caldo de camarón</h4>
+                                    <p>Caldo de camarón con verduras y chile de árbol</p>
+                                </div>
+                                <div class="item-price">$110</div>
+                                <button class="add-to-cart" data-name="Caldo de camarón" data-price="110"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tostadas de atún</h4>
+                                    <p>Tostadas de atún con aguacate, cebolla y cilantro</p>
+                                </div>
+                                <div class="item-price">$95</div>
+                                <button class="add-to-cart" data-name="Tostadas de atún" data-price="95"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-coffee"></i> Bebidas</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Agua fresca</h4>
+                                    <p>Individual o jarra</p>
+                                </div>
+                                <div class="item-price">$30</div>
+                                <button class="add-to-cart" data-name="Agua fresca" data-price="30"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Refresco</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Refresco" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Cerveza nacional</h4>
+                                    <p>Variedad de marcas</p>
+                                </div>
+                                <div class="item-price">$35</div>
+                                <button class="add-to-cart" data-name="Cerveza nacional" data-price="35"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Cerveza importada</h4>
+                                    <p>Variedad de marcas</p>
+                                </div>
+                                <div class="item-price">$50</div>
+                                <button class="add-to-cart" data-name="Cerveza importada" data-price="50"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Margarita</h4>
+                                    <p>Tradicional o de sabores</p>
+                                </div>
+                                <div class="item-price">$70</div>
+                                <button class="add-to-cart" data-name="Margarita" data-price="70"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Michelada</h4>
+                                    <p>Clásica o preparada</p>
+                                </div>
+                                <div class="item-price">$60</div>
+                                <button class="add-to-cart" data-name="Michelada" data-price="60"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Vino tinto o blanco</h4>
+                                    <p>Copa o botella</p>
+                                </div>
+                                <div class="item-price">$80</div>
+                                <button class="add-to-cart" data-name="Vino tinto o blanco" data-price="80"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tequila</h4>
+                                    <p>Variedad de marcas</p>
+                                </div>
+                                <div class="item-price">$65</div>
+                                <button class="add-to-cart" data-name="Tequila" data-price="65"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Café</h4>
+                                    <p>Americano, espresso o capuchino</p>
+                                </div>
+                                <div class="item-price">$35</div>
+                                <button class="add-to-cart" data-name="Café" data-price="35"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Té</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Té" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menú de La Casona De Chonita -->
+                <div class="menu-container" id="menu-casona" style="display: none;">
+                    <h3><i class="fas fa-utensils"></i> Menú - La Casona De Chonita</h3>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-utensils"></i> Platos Tradicionales</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Mole de Chonita</h4>
+                                    <p>Mole tradicional con pollo, arroz y frijoles</p>
+                                </div>
+                                <div class="item-price">$120</div>
+                                <button class="add-to-cart" data-name="Mole de Chonita" data-price="120"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Enchiladas Rojas</h4>
+                                    <p>Enchiladas bañadas en salsa roja con pollo, crema y queso</p>
+                                </div>
+                                <div class="item-price">$90</div>
+                                <button class="add-to-cart" data-name="Enchiladas Rojas" data-price="90"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pozole Rojo</h4>
+                                    <p>Pozole tradicional con carne de cerdo, lechuga, rábanos y orégano</p>
+                                </div>
+                                <div class="item-price">$85</div>
+                                <button class="add-to-cart" data-name="Pozole Rojo" data-price="85"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Chiles Rellenos</h4>
+                                    <p>Chiles poblanos rellenos de queso o picadillo, bañados en salsa de jitomate</p>
+                                </div>
+                                <div class="item-price">$110</div>
+                                <button class="add-to-cart" data-name="Chiles Rellenos" data-price="110"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tacos Dorados</h4>
+                                    <p>Tacos dorados rellenos de papa o pollo, con lechuga, crema y queso</p>
+                                </div>
+                                <div class="item-price">$75</div>
+                                <button class="add-to-cart" data-name="Tacos Dorados" data-price="75"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Sopes Tradicionales</h4>
+                                    <p>Sopes de maíz con frijoles, carne, lechuga, crema y queso</p>
+                                </div>
+                                <div class="item-price">$80</div>
+                                <button class="add-to-cart" data-name="Sopes Tradicionales" data-price="80"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Quesadillas de Flor</h4>
+                                    <p>Quesadillas de flor de calabaza con queso</p>
+                                </div>
+                                <div class="item-price">$70</div>
+                                <button class="add-to-cart" data-name="Quesadillas de Flor" data-price="70"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tostadas de Pata</h4>
+                                    <p>Tostadas de pata con frijoles, aguacate y salsa</p>
+                                </div>
+                                <div class="item-price">$65</div>
+                                <button class="add-to-cart" data-name="Tostadas de Pata" data-price="65"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tamales de la Casa</h4>
+                                    <p>Tamales de pollo, rajas o dulce</p>
+                                </div>
+                                <div class="item-price">$40</div>
+                                <button class="add-to-cart" data-name="Tamales de la Casa" data-price="40"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Caldo Tlalpeño</h4>
+                                    <p>Caldo de pollo con garbanzos, zanahoria, chipotle y aguacate</p>
+                                </div>
+                                <div class="item-price">$95</div>
+                                <button class="add-to-cart" data-name="Caldo Tlalpeño" data-price="95"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-coffee"></i> Bebidas</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Agua de Horchata</h4>
+                                    <p>Refrescante agua de arroz con canela</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Agua de Horchata" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Agua de Jamaica</h4>
+                                    <p>Agua fresca de flor de jamaica</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Agua de Jamaica" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Refresco</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$20</div>
+                                <button class="add-to-cart" data-name="Refresco" data-price="20"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Café de Olla</h4>
+                                    <p>Café tradicional preparado en olla de barro con piloncillo y canela</p>
+                                </div>
+                                <div class="item-price">$30</div>
+                                <button class="add-to-cart" data-name="Café de Olla" data-price="30"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Atole</h4>
+                                    <p>Atole de vainilla, fresa o chocolate</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Atole" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menú de Birrieria El Famoso Zurdo -->
+                <div class="menu-container" id="menu-birrieria" style="display: none;">
+                    <h3><i class="fas fa-utensils"></i> Menú - Birrieria El Famoso Zurdo</h3>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-drumstick-bite"></i> Birria</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Birria de Res</h4>
+                                    <p>Birria tradicional de res acompañada de cebolla, cilantro y limón</p>
+                                </div>
+                                <div class="item-price">$120</div>
+                                <button class="add-to-cart" data-name="Birria de Res" data-price="120"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Birria de Chivo</h4>
+                                    <p>Birria especial de chivo con su consomé</p>
+                                </div>
+                                <div class="item-price">$140</div>
+                                <button class="add-to-cart" data-name="Birria de Chivo" data-price="140"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tacos de Birria</h4>
+                                    <p>Tacos de birria de res con cebolla y cilantro</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Tacos de Birria" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Quesabirria</h4>
+                                    <p>Taco de birria con queso derretido</p>
+                                </div>
+                                <div class="item-price">$35</div>
+                                <button class="add-to-cart" data-name="Quesabirria" data-price="35"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Consomé de Birria</h4>
+                                    <p>Consomé de birria con garbanzos y cebolla</p>
+                                </div>
+                                <div class="item-price">$60</div>
+                                <button class="add-to-cart" data-name="Consomé de Birria" data-price="60"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Birria en Torta</h4>
+                                    <p>Torta de birria con aguacate, frijoles y queso</p>
+                                </div>
+                                <div class="item-price">$85</div>
+                                <button class="add-to-cart" data-name="Birria en Torta" data-price="85"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Platón de Birria</h4>
+                                    <p>Platón con birria, consomé, tortillas, cebolla y cilantro</p>
+                                </div>
+                                <div class="item-price">$150</div>
+                                <button class="add-to-cart" data-name="Platón de Birria" data-price="150"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Birria para dos</h4>
+                                    <p>Birria de res para dos personas con todos los acompañamientos</p>
+                                </div>
+                                <div class="item-price">$220</div>
+                                <button class="add-to-cart" data-name="Birria para dos" data-price="220"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-coffee"></i> Bebidas</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Agua de Tamarindo</h4>
+                                    <p>Refrescante agua de tamarindo</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Agua de Tamarindo" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Refresco</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$20</div>
+                                <button class="add-to-cart" data-name="Refresco" data-price="20"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Cerveza</h4>
+                                    <p>Cerveza nacional</p>
+                                </div>
+                                <div class="item-price">$35</div>
+                                <button class="add-to-cart" data-name="Cerveza" data-price="35"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menú de Casa Allende -->
+                <div class="menu-container" id="menu-allende" style="display: none;">
+                    <h3><i class="fas fa-utensils"></i> Menú - Casa Allende</h3>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-globe"></i> Cocina Internacional</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pasta Alfredo</h4>
+                                    <p>Pasta en salsa cremosa con pollo y champiñones</p>
+                                </div>
+                                <div class="item-price">$130</div>
+                                <button class="add-to-cart" data-name="Pasta Alfredo" data-price="130"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Lasagna</h4>
+                                    <p>Lasagna de carne con salsa boloñesa y queso gratinado</p>
+                                </div>
+                                <div class="item-price">$140</div>
+                                <button class="add-to-cart" data-name="Lasagna" data-price="140"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pizza Margherita</h4>
+                                    <p>Pizza con salsa de tomate, mozzarella y albahaca</p>
+                                </div>
+                                <div class="item-price">$120</div>
+                                <button class="add-to-cart" data-name="Pizza Margherita" data-price="120"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Hamburguesa Clásica</h4>
+                                    <p>Hamburguesa con carne, queso, lechuga, jitomate y papas</p>
+                                </div>
+                                <div class="item-price">$110</div>
+                                <button class="add-to-cart" data-name="Hamburguesa Clásica" data-price="110"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Ensalada César</h4>
+                                    <p>Ensalada con lechuga, pollo, crutones y aderezo césar</p>
+                                </div>
+                                <div class="item-price">$90</div>
+                                <button class="add-to-cart" data-name="Ensalada César" data-price="90"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Sándwich Club</h4>
+                                    <p>Sándwich de pollo, tocino, lechuga, jitomate y mayonesa</p>
+                                </div>
+                                <div class="item-price">$95</div>
+                                <button class="add-to-cart" data-name="Sándwich Club" data-price="95"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pollo a la Naranja</h4>
+                                    <p>Pollo en salsa agridulce de naranja con arroz</p>
+                                </div>
+                                <div class="item-price">$125</div>
+                                <button class="add-to-cart" data-name="Pollo a la Naranja" data-price="125"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Filete de Pescado</h4>
+                                    <p>Filete de pescado a la plancha con vegetales</p>
+                                </div>
+                                <div class="item-price">$140</div>
+                                <button class="add-to-cart" data-name="Filete de Pescado" data-price="140"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-coffee"></i> Bebidas</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Refresco</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Refresco" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Jugo Natural</h4>
+                                    <p>Naranja, zanahoria o verde</p>
+                                </div>
+                                <div class="item-price">$35</div>
+                                <button class="add-to-cart" data-name="Jugo Natural" data-price="35"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Café Americano</h4>
+                                    <p>Café americano</p>
+                                </div>
+                                <div class="item-price">$30</div>
+                                <button class="add-to-cart" data-name="Café Americano" data-price="30"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Té</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Té" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menú de Restaurant Casa Grande -->
+                <div class="menu-container" id="menu-grande" style="display: none;">
+                    <h3><i class="fas fa-utensils"></i> Menú - Restaurant Casa Grande</h3>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-crown"></i> Especialidades Gourmet</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Ribeye con Salsa de Vino</h4>
+                                    <p>Corte ribeye con salsa de vino tinto y vegetales asados</p>
+                                </div>
+                                <div class="item-price">$280</div>
+                                <button class="add-to-cart" data-name="Ribeye con Salsa de Vino" data-price="280"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Salmón a la Mantequilla</h4>
+                                    <p>Salmón con mantequilla de limón y espárragos</p>
+                                </div>
+                                <div class="item-price">$220</div>
+                                <button class="add-to-cart" data-name="Salmón a la Mantequilla" data-price="220"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Risotto de Champiñones</h4>
+                                    <p>Risotto cremoso con champiñones silvestres</p>
+                                </div>
+                                <div class="item-price">$160</div>
+                                <button class="add-to-cart" data-name="Risotto de Champiñones" data-price="160"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pollo Relleno</h4>
+                                    <p>Pechuga de pollo rellena de espinacas y queso</p>
+                                </div>
+                                <div class="item-price">$180</div>
+                                <button class="add-to-cart" data-name="Pollo Relleno" data-price="180"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Lomo de Cerdo</h4>
+                                    <p>Lomo de cerdo con salsa de manzana y puré de papa</p>
+                                </div>
+                                <div class="item-price">$190</div>
+                                <button class="add-to-cart" data-name="Lomo de Cerdo" data-price="190"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Pasta Trufada</h4>
+                                    <p>Pasta con aceite de trufa y parmesano</p>
+                                </div>
+                                <div class="item-price">$170</div>
+                                <button class="add-to-cart" data-name="Pasta Trufada" data-price="170"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Carpaccio de Res</h4>
+                                    <p>Finas láminas de res con aceite de oliva y alcaparras</p>
+                                </div>
+                                <div class="item-price">$150</div>
+                                <button class="add-to-cart" data-name="Carpaccio de Res" data-price="150"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Ensalada de Quinoa</h4>
+                                    <p>Ensalada de quinoa con vegetales y aderezo de limón</p>
+                                </div>
+                                <div class="item-price">$120</div>
+                                <button class="add-to-cart" data-name="Ensalada de Quinoa" data-price="120"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-coffee"></i> Bebidas</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Vino Tinto</h4>
+                                    <p>Copa de vino tinto de la casa</p>
+                                </div>
+                                <div class="item-price">$80</div>
+                                <button class="add-to-cart" data-name="Vino Tinto" data-price="80"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Vino Blanco</h4>
+                                    <p>Copa de vino blanco de la casa</p>
+                                </div>
+                                <div class="item-price">$80</div>
+                                <button class="add-to-cart" data-name="Vino Blanco" data-price="80"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Cerveza Artesanal</h4>
+                                    <p>Cerveza artesanal local</p>
+                                </div>
+                                <div class="item-price">$60</div>
+                                <button class="add-to-cart" data-name="Cerveza Artesanal" data-price="60"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Agua Mineral</h4>
+                                    <p>Agua mineral con o sin gas</p>
+                                </div>
+                                <div class="item-price">$30</div>
+                                <button class="add-to-cart" data-name="Agua Mineral" data-price="30"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menú de La Burrita -->
+                <div class="menu-container" id="menu-burrita" style="display: none;">
+                    <h3><i class="fas fa-utensils"></i> Menú - La Burrita</h3>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-burger"></i> Comida Rápida</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Burrito de Carne</h4>
+                                    <p>Burrito grande con carne, frijoles, arroz, queso y crema</p>
+                                </div>
+                                <div class="item-price">$75</div>
+                                <button class="add-to-cart" data-name="Burrito de Carne" data-price="75"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Burrito de Pollo</h4>
+                                    <p>Burrito grande con pollo, frijoles, arroz, queso y crema</p>
+                                </div>
+                                <div class="item-price">$70</div>
+                                <button class="add-to-cart" data-name="Burrito de Pollo" data-price="70"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Quesadillas</h4>
+                                    <p>Quesadillas de queso con o sin carne</p>
+                                </div>
+                                <div class="item-price">$50</div>
+                                <button class="add-to-cart" data-name="Quesadillas" data-price="50"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tacos al Pastor</h4>
+                                    <p>Tacos de pastor con piña, cebolla y cilantro</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Tacos al Pastor" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tacos de Bistec</h4>
+                                    <p>Tacos de bistec con cebolla y cilantro</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Tacos de Bistec" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tacos de Chorizo</h4>
+                                    <p>Tacos de chorizo con papa y cebolla</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Tacos de Chorizo" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Gringa</h4>
+                                    <p>Gringa de pastor con queso</p>
+                                </div>
+                                <div class="item-price">$60</div>
+                                <button class="add-to-cart" data-name="Gringa" data-price="60"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Volcán</h4>
+                                    <p>Volcán de pastor con queso gratinado</p>
+                                </div>
+                                <div class="item-price">$65</div>
+                                <button class="add-to-cart" data-name="Volcán" data-price="65"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Alambre</h4>
+                                    <p>Alambre de res con pimientos, cebolla y queso</p>
+                                </div>
+                                <div class="item-price">$90</div>
+                                <button class="add-to-cart" data-name="Alambre" data-price="90"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Orden de Papas</h4>
+                                    <p>Papas a la francesa</p>
+                                </div>
+                                <div class="item-price">$40</div>
+                                <button class="add-to-cart" data-name="Orden de Papas" data-price="40"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3><i class="fas fa-coffee"></i> Bebidas</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Refresco</h4>
+                                    <p>Variedad de sabores</p>
+                                </div>
+                                <div class="item-price">$20</div>
+                                <button class="add-to-cart" data-name="Refresco" data-price="20"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Agua de Sabor</h4>
+                                    <p>Horchata, jamaica o tamarindo</p>
+                                </div>
+                                <div class="item-price">$25</div>
+                                <button class="add-to-cart" data-name="Agua de Sabor" data-price="25"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Cerveza</h4>
+                                    <p>Cerveza nacional</p>
+                                </div>
+                                <div class="item-price">$30</div>
+                                <button class="add-to-cart" data-name="Cerveza" data-price="30"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proceso de Pedido -->
+                <div class="order-process" id="order-process" style="display: none;">
+                    <div class="order-step">
+                        <h3><i class="fas fa-hotel"></i> Paso 1: Selecciona tu Hotel</h3>
+                        <div class="hotel-selection" id="hotel-selection">
+                            <!-- Las opciones de hotel se generarán dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="order-step">
+                        <h3><i class="fas fa-motorcycle"></i> Paso 2: Selecciona un Repartidor</h3>
+                        <div class="delivery-selection" id="delivery-selection">
+                            <!-- Las opciones de repartidor se generarán dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="order-step">
+                        <h3><i class="fas fa-clock"></i> Paso 3: Tiempo Estimado de Entrega</h3>
+                        <div class="delivery-timer">
+                            <p>Tu pedido llegará aproximadamente en:</p>
+                            <div class="timer" id="delivery-timer">25:00</div>
+                            <p id="delivery-info">Repartidor: - | Hotel: -</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-primary" id="confirm-order" style="font-size: 1.2rem; padding: 15px 30px;">
+                            <i class="fas fa-check-circle"></i> Confirmar Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla 6: Repartidores -->
+            <div class="screen" id="delivery">
+                <h2><i class="fas fa-motorcycle"></i> Nuestros Repartidores</h2>
+                <p>Selecciona el repartidor de tu preferencia</p>
+                
+                <div class="delivery-list" id="delivery-people-list">
+                    <!-- Los repartidores se generarán dinámicamente aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DreamStay</h3>
+                    <p>La plataforma líder en reservas de hoteles en Talpa de Allende. Ofrecemos la mejor experiencia para nuestros huéspedes.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Hoteles</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +52 388-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@dreamstay.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Talpa de Allende, Jalisco</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 DreamStay. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        let cart = [];
+        let selectedDelivery = null;
+        let selectedHotelForOrder = null;
+        let deliveryTimer = null;
+        let timerInterval = null;
+        let currentRestaurant = null;
+        let favorites = [];
+        let currentReservation = null;
+        let serviceTimers = {};
+        let expenses = [];
+        let taxiTimers = {};
+        let roomTimerInterval = null;
+        let notifications = [];
+
+        // Función para generar habitaciones (del 1 al 30)
+        function generateRooms(hotelId) {
+            const roomTypes = ['Individual', 'Doble', 'Suite', 'Familiar', 'Deluxe', 'Presidencial'];
+            const statuses = ['available', 'occupied', 'pending'];
+            const rooms = [];
+            
+            for (let i = 1; i <= 30; i++) {
+                const roomType = roomTypes[Math.floor(Math.random() * roomTypes.length)];
+                const status = statuses[Math.floor(Math.random() * statuses.length)];
+                const price = getHotelPrice(hotelId); // Usar precio real del hotel
+                
+                rooms.push({
+                    number: i.toString().padStart(3, '0'),
+                    type: roomType,
+                    status: status,
+                    price: price,
+                    image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+                });
+            }
+            
+            return rooms;
+        }
+
+        // Función para obtener precio real del hotel
+        function getHotelPrice(hotelId) {
+            const prices = {
+                'real-posada': 650,
+                'real-san-jose': 700,
+                'providencia': 450,
+                'diamante': 850,
+                'arboledas': 600,
+                'paraiso': 750,
+                'pedregal': 350,
+                'neftali': 550
+            };
+            return prices[hotelId] || 500;
+        }
+
+        // Datos de hoteles y habitaciones
+        const hotelsData = {
+            'real-posada': {
+                name: 'Hotel Real Posada',
+                description: 'Ubicado en el corazón de Talpa, ofrece comodidad y tradición.',
+                rooms: generateRooms('real-posada')
+            },
+            'real-san-jose': {
+                name: 'Hotel Real San Jose',
+                description: 'Elegante hotel con vistas espectaculares y servicios de lujo.',
+                rooms: generateRooms('real-san-jose')
+            },
+            'providencia': {
+                name: 'Hotel Providencia',
+                description: 'Ambiente familiar y servicio cálido para una estancia agradable.',
+                rooms: generateRooms('providencia')
+            },
+            'diamante': {
+                name: 'Hotel Diamante',
+                description: 'Brillo y elegancia en cada detalle para una experiencia premium.',
+                rooms: generateRooms('diamante')
+            },
+            'arboledas': {
+                name: 'Hotel Arboledas',
+                description: 'Rodeado de naturaleza para una estancia tranquila y relajante.',
+                rooms: generateRooms('arboledas')
+            },
+            'paraiso': {
+                name: 'Hotel El Paraiso',
+                description: 'Un verdadero paraíso con todas las comodidades modernas.',
+                rooms: generateRooms('paraiso')
+            },
+            'pedregal': {
+                name: 'Hospedaje Pedregal',
+                description: 'Acogedor hospedaje con encanto rústico y vistas impresionantes.',
+                rooms: generateRooms('pedregal')
+            },
+            'neftali': {
+                name: 'Hotel Neftalí',
+                description: 'Comodidad y servicio excepcional en un ambiente familiar.',
+                rooms: generateRooms('neftali')
+            }
+        };
+
+        // Datos de repartidores (jóvenes de 20-30 años)
+        const deliveryPeople = [
+            { id: 1, name: 'Carlos Mendoza', age: 24, rating: 4.8, deliveryTime: 25, description: 'Especialista en entregas a hoteles', avatar: 'https://randomuser.me/api/portraits/men/32.jpg' },
+            { id: 2, name: 'Ana Rodríguez', age: 22, rating: 4.9, deliveryTime: 20, description: 'Conoce acceso directo a habitaciones', avatar: 'https://randomuser.me/api/portraits/women/44.jpg' },
+            { id: 3, name: 'Miguel Torres', age: 26, rating: 4.7, deliveryTime: 30, description: 'Entrega discreta en recepción', avatar: 'https://randomuser.me/api/portraits/men/65.jpg' },
+            { id: 4, name: 'Diego López', age: 23, rating: 4.6, deliveryTime: 28, description: 'Entrega express en moto eléctrica', avatar: 'https://randomuser.me/api/portraits/men/22.jpg' },
+            { id: 5, name: 'Sofía García', age: 25, rating: 4.8, deliveryTime: 22, description: 'Atención personalizada y rápida', avatar: 'https://randomuser.me/api/portraits/women/68.jpg' },
+            { id: 6, name: 'Javier Ruiz', age: 27, rating: 4.7, deliveryTime: 26, description: 'Experto en rutas rápidas', avatar: 'https://randomuser.me/api/portraits/men/45.jpg' }
+        ];
+
+        // Datos de taxis (conductores jóvenes)
+        const taxiDrivers = [
+            { id: 1, name: 'Luis Martínez', age: 28, rating: 4.8, car: 'Toyota Corolla 2022', eta: '5-8 min', price: 85, license: 'JAL-123456', avatar: 'https://randomuser.me/api/portraits/men/33.jpg' },
+            { id: 2, name: 'María González', age: 25, rating: 4.9, car: 'Nissan Versa 2023', eta: '3-6 min', price: 80, license: 'JAL-234567', avatar: 'https://randomuser.me/api/portraits/women/45.jpg' },
+            { id: 3, name: 'Roberto Sánchez', age: 26, rating: 4.7, car: 'Honda Civic 2021', eta: '7-10 min', price: 90, license: 'JAL-345678', avatar: 'https://randomuser.me/api/portraits/men/66.jpg' },
+            { id: 4, name: 'Carmen Vargas', age: 24, rating: 4.8, car: 'Volkswagen Vento 2022', eta: '4-7 min', price: 85, license: 'JAL-456789', avatar: 'https://randomuser.me/api/portraits/women/69.jpg' }
+        ];
+
+        // Servicios del hotel (sin el botón de pedir comida)
+        const hotelServices = [
+            { id: 'cleaning', name: 'Solicitar Limpieza', icon: 'broom', time: '15-20 min', price: 0 },
+            { id: 'towels', name: 'Toallas Extra', icon: 'towel', time: '5-10 min', price: 0 }
+        ];
+
+        // Función para abrir Google Maps en pantalla completa
+        function openMaps(location) {
+            const encodedLocation = encodeURIComponent(location);
+            const mapsFrame = document.getElementById('maps-frame');
+            mapsFrame.src = `https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodedLocation}`;
+            document.getElementById('maps-modal').style.display = 'block';
+        }
+
+        // Cerrar modal de Google Maps
+        document.getElementById('close-maps-modal').addEventListener('click', function() {
+            document.getElementById('maps-modal').style.display = 'none';
+            document.getElementById('maps-frame').src = '';
+        });
+
+        // Funcionalidad de los botones de navegación superior
+        document.getElementById('home-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Ya te encuentras en la página de inicio');
+        });
+
+        document.getElementById('explore-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-screen') === 'hotel-list') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                if (screen.id === 'hotel-list') {
+                    screen.classList.add('active');
+                }
+            });
+            showNotification('Navegando a la sección de exploración de hoteles');
+        });
+
+        document.getElementById('favorites-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (favorites.length === 0) {
+                showNotification('Aún no tienes hoteles favoritos. Agrega algunos marcándolos con ❤️');
+            } else {
+                showNotification(`Tienes ${favorites.length} hoteles en tus favoritos: ${favorites.map(f => hotelsData[f].name).join(', ')}`);
+            }
+        });
+
+        document.getElementById('help-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('help-modal').classList.add('active');
+        });
+
+        document.getElementById('close-help').addEventListener('click', function() {
+            document.getElementById('help-modal').classList.remove('active');
+        });
+
+        // Sistema de notificaciones
+        document.getElementById('notifications-btn').addEventListener('click', function() {
+            showNotificationsPanel();
+        });
+
+        document.getElementById('close-notifications').addEventListener('click', function() {
+            document.getElementById('notifications-panel').classList.remove('active');
+        });
+
+        function showNotificationsPanel() {
+            const notificationsList = document.getElementById('notifications-list');
+            notificationsList.innerHTML = '';
+            
+            if (notifications.length === 0) {
+                notificationsList.innerHTML = '<p>No tienes notificaciones nuevas.</p>';
+            } else {
+                notifications.forEach(notification => {
+                    const notificationItem = document.createElement('div');
+                    notificationItem.className = 'notification-item';
+                    notificationItem.innerHTML = `
+                        <h4>${notification.title}</h4>
+                        <p>${notification.message}</p>
+                        <small>${notification.date}</small>
+                    `;
+                    notificationsList.appendChild(notificationItem);
+                });
+            }
+            
+            document.getElementById('notifications-panel').classList.add('active');
+        }
+
+        function addNotification(title, message) {
+            const notification = {
+                id: Date.now(),
+                title: title,
+                message: message,
+                date: new Date().toLocaleString()
+            };
+            
+            notifications.unshift(notification);
+        }
+
+        // Sistema de favoritos
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('favorite-btn') || e.target.closest('.favorite-btn')) {
+                const button = e.target.classList.contains('favorite-btn') ? e.target : e.target.closest('.favorite-btn');
+                const hotelId = button.getAttribute('data-hotel');
+                
+                if (favorites.includes(hotelId)) {
+                    // Remover de favoritos
+                    favorites = favorites.filter(id => id !== hotelId);
+                    button.classList.remove('active');
+                    button.innerHTML = '<i class="far fa-heart"></i>';
+                    showNotification(`${hotelsData[hotelId].name} removido de favoritos`);
+                } else {
+                    // Agregar a favoritos
+                    favorites.push(hotelId);
+                    button.classList.add('active');
+                    button.innerHTML = '<i class="fas fa-heart"></i>';
+                    showNotification(`${hotelsData[hotelId].name} agregado a favoritos`);
+                }
+            }
+        });
+
+        // Sistema de búsqueda y filtros MEJORADO
+        document.getElementById('search-btn').addEventListener('click', filterHotels);
+        document.getElementById('hotel-search').addEventListener('input', filterHotels);
+        
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                filterHotels();
+            });
+        });
+
+        function filterHotels() {
+            const searchTerm = document.getElementById('hotel-search').value.toLowerCase().trim();
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            
+            let foundResults = false;
+            
+            document.querySelectorAll('.hotel-card').forEach(card => {
+                const hotelName = card.querySelector('.hotel-name').textContent.toLowerCase();
+                const hotelDescription = card.querySelector('p').textContent.toLowerCase();
+                const hotelFeatures = card.getAttribute('data-features');
+                
+                const matchesSearch = searchTerm === '' || 
+                    hotelName.includes(searchTerm) || 
+                    hotelDescription.includes(searchTerm);
+                
+                const matchesFilter = activeFilter === 'all' || hotelFeatures.includes(activeFilter);
+                
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'block';
+                    foundResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Mostrar mensaje si no hay resultados
+            if (!foundResults) {
+                showNotification('No se encontraron hoteles que coincidan con tu búsqueda. Intenta con otros términos.');
+            }
+        }
+
+        // Ver habitaciones de hotel
+        document.querySelectorAll('.view-rooms-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const hotelId = this.getAttribute('data-hotel');
+                showHotelRooms(hotelId);
+                
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-screen') === 'hotel-detail') {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                    if (screen.id === 'hotel-detail') {
+                        screen.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        function showHotelRooms(hotelId) {
+            const hotel = hotelsData[hotelId];
+            if (!hotel) return;
+            
+            document.getElementById('current-hotel-name').innerHTML = `<i class="fas fa-info-circle"></i> ${hotel.name}`;
+            document.getElementById('current-hotel-description').textContent = hotel.description;
+            
+            const roomsContainer = document.getElementById('rooms-container');
+            roomsContainer.innerHTML = '';
+            
+            hotel.rooms.forEach(room => {
+                const roomCard = document.createElement('div');
+                roomCard.className = 'room-status-card';
+                
+                let statusClass = '';
+                let statusText = '';
+                
+                switch(room.status) {
+                    case 'available':
+                        statusClass = 'available';
+                        statusText = 'Disponible';
+                        break;
+                    case 'occupied':
+                        statusClass = 'occupied';
+                        statusText = 'Ocupada';
+                        break;
+                    case 'pending':
+                        statusClass = 'pending';
+                        statusText = 'Pendiente';
+                        break;
+                }
+                
+                roomCard.innerHTML = `
+                    <div class="room-number">${room.number}</div>
+                    <div class="room-type">${room.type}</div>
+                    <div class="room-status ${statusClass}">${statusText}</div>
+                    ${room.status === 'available' ? `<button class="btn btn-primary reserve-room-btn" style="margin-top: 10px; width: 100%;" data-hotel="${hotelId}" data-room="${room.number}">
+                        <i class="fas fa-calendar-plus"></i> Reservar
+                    </button>` : ''}
+                `;
+                
+                roomsContainer.appendChild(roomCard);
+            });
+            
+            // Agregar event listeners a los botones de reserva
+            document.querySelectorAll('.reserve-room-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const hotelId = this.getAttribute('data-hotel');
+                    const roomNumber = this.getAttribute('data-room');
+                    reserveRoom(hotelId, roomNumber);
+                });
+            });
+        }
+
+        function reserveRoom(hotelId, roomNumber) {
+            const hotel = hotelsData[hotelId];
+            const room = hotel.rooms.find(r => r.number === roomNumber);
+            
+            if (!room || room.status !== 'available') {
+                showNotification('Lo sentimos, esta habitación ya no está disponible');
+                return;
+            }
+            
+            // Llenar el formulario de reserva
+            document.getElementById('booking-hotel').value = hotel.name;
+            document.getElementById('booking-room').value = `${roomNumber} - ${room.type}`;
+            
+            // Navegar a la pantalla de reserva
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-screen') === 'booking') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                if (screen.id === 'booking') {
+                    screen.classList.add('active');
+                }
+            });
+            
+            showNotification(`Preparando reserva para habitación ${roomNumber} en ${hotel.name}`);
+        }
+
+        // Confirmar reserva
+        document.getElementById('confirm-booking').addEventListener('click', function() {
+            const hotelName = document.getElementById('booking-hotel').value;
+            const roomInfo = document.getElementById('booking-room').value;
+            const guestName = document.getElementById('guest-name').value;
+            const guestEmail = document.getElementById('guest-email').value;
+            const guestPhone = document.getElementById('guest-phone').value;
+            const checkinDate = document.getElementById('checkin-date').value;
+            const checkoutDate = document.getElementById('checkout-date').value;
+            
+            if (!guestName || !guestEmail || !guestPhone || !checkinDate || !checkoutDate) {
+                showNotification('Por favor completa todos los campos obligatorios');
+                return;
+            }
+            
+            // Calcular días de estancia
+            const checkin = new Date(checkinDate);
+            const checkout = new Date(checkoutDate);
+            const days = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+            
+            if (days <= 0) {
+                showNotification('La fecha de check-out debe ser posterior a la fecha de check-in');
+                return;
+            }
+            
+            // Obtener precio de la habitación (precio real del hotel)
+            const roomNumber = roomInfo.split(' - ')[0];
+            const hotelId = Object.keys(hotelsData).find(id => hotelsData[id].name === hotelName);
+            const roomPrice = getHotelPrice(hotelId);
+            const totalStayCost = roomPrice * days;
+            
+            // Crear reserva
+            currentReservation = {
+                hotel: hotelName,
+                room: roomInfo,
+                guestName: guestName,
+                guestEmail: guestEmail,
+                guestPhone: guestPhone,
+                checkin: checkinDate,
+                checkout: checkoutDate,
+                days: days,
+                roomPrice: roomPrice,
+                totalStayCost: totalStayCost,
+                specialRequests: document.getElementById('special-requests').value
+            };
+            
+            // Agregar gasto de hospedaje (precio real)
+            addExpense('Hospedaje', totalStayCost, `Estancia de ${days} días en ${hotelName}`);
+            
+            // Actualizar pantalla de habitación ocupada
+            updateOccupiedRoomScreen();
+            
+            // Iniciar cronómetro de habitación
+            startRoomTimer(checkoutDate);
+            
+            showNotification(`¡Reserva confirmada! Te esperamos en ${hotelName}. Se ha enviado un correo de confirmación a ${guestEmail}`);
+            
+            // Agregar notificación
+            addNotification('Reserva Confirmada', `Tu reserva en ${hotelName} ha sido confirmada para las fechas ${checkinDate} - ${checkoutDate}`);
+            
+            // Limpiar formulario
+            document.getElementById('guest-name').value = '';
+            document.getElementById('guest-email').value = '';
+            document.getElementById('guest-phone').value = '';
+            document.getElementById('checkin-date').value = '';
+            document.getElementById('checkout-date').value = '';
+            document.getElementById('special-requests').value = '';
+            
+            // Navegar a la pantalla de habitación ocupada
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-screen') === 'occupied') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                if (screen.id === 'occupied') {
+                    screen.classList.add('active');
+                }
+            });
+        });
+
+        // Cronómetro de habitación
+        function startRoomTimer(checkoutDate) {
+            if (roomTimerInterval) clearInterval(roomTimerInterval);
+            
+            const checkoutTime = new Date(checkoutDate).getTime();
+            
+            roomTimerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const timeLeft = checkoutTime - now;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(roomTimerInterval);
+                    document.getElementById('room-timer').textContent = '00:00:00';
+                    showNotification('Tu tiempo en la habitación ha expirado');
+                    return;
+                }
+                
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('room-timer').textContent = 
+                    `${days > 0 ? days + 'd ' : ''}${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Sistema de servicios del hotel
+        function setupHotelServices() {
+            const servicesContainer = document.getElementById('services-container');
+            servicesContainer.innerHTML = '';
+            
+            hotelServices.forEach(service => {
+                const serviceElement = document.createElement('div');
+                serviceElement.className = 'service-request';
+                serviceElement.id = `service-${service.id}`;
+                serviceElement.innerHTML = `
+                    <div style="display: flex; justify-content: between; align-items: center;">
+                        <div style="flex: 1;">
+                            <h4 style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-${service.icon}"></i> ${service.name}
+                            </h4>
+                            <p>Tiempo estimado: ${service.time}</p>
+                            ${service.price > 0 ? `<p class="price">$${service.price}</p>` : ''}
+                        </div>
+                        <button class="btn btn-primary request-service-btn" data-service="${service.id}">
+                            <i class="fas fa-bell"></i> Solicitar
+                        </button>
+                    </div>
+                    <div class="service-status" style="display: none;">
+                        <i class="fas fa-clock"></i>
+                        <span>Servicio solicitado - Llegará en:</span>
+                        <span class="service-timer" id="timer-${service.id}">${service.time}</span>
+                    </div>
+                `;
+                servicesContainer.appendChild(serviceElement);
+            });
+            
+            // Agregar event listeners a los botones de servicio
+            document.querySelectorAll('.request-service-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const serviceId = this.getAttribute('data-service');
+                    requestService(serviceId);
+                });
+            });
+        }
+
+        function requestService(serviceId) {
+            const service = hotelServices.find(s => s.id === serviceId);
+            if (!service) return;
+            
+            const serviceElement = document.getElementById(`service-${serviceId}`);
+            const button = serviceElement.querySelector('.request-service-btn');
+            const statusElement = serviceElement.querySelector('.service-status');
+            
+            // Cambiar estado a solicitado
+            serviceElement.classList.add('requested');
+            button.style.display = 'none';
+            statusElement.style.display = 'flex';
+            
+            // Iniciar temporizador CORREGIDO (minutos reales)
+            const timeRange = service.time.split('-');
+            const maxTime = parseInt(timeRange[1].replace(' min', '').trim());
+            let timeLeft = maxTime * 60; // Convertir a segundos
+            
+            serviceTimers[serviceId] = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById(`timer-${serviceId}`).textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(serviceTimers[serviceId]);
+                    statusElement.innerHTML = '<i class="fas fa-check-circle" style="color: var(--success);"></i> <span>Servicio completado</span>';
+                    
+                    // Agregar gasto si el servicio tiene costo
+                    if (service.price > 0) {
+                        addExpense(service.name, service.price, 'Servicio adicional');
+                    }
+                    
+                    showNotification(`¡${service.name} completado!`);
+                    addNotification('Servicio Completado', `El servicio de ${service.name} ha sido completado`);
+                }
+            }, 1000); // 1 segundo = 1 segundo real
+        }
+
+        // Sistema de gastos
+        function addExpense(description, amount, details = '') {
+            const expense = {
+                id: Date.now(),
+                description: description,
+                amount: amount,
+                details: details,
+                date: new Date().toLocaleString()
+            };
+            
+            expenses.push(expense);
+            updateExpensesDisplay();
+            
+            // Agregar notificación
+            addNotification('Nuevo Gasto', `Se ha agregado un gasto de $${amount} por ${description}`);
+        }
+
+        function updateExpensesDisplay() {
+            const expensesList = document.getElementById('expenses-list');
+            const expenseTotal = document.getElementById('expense-total');
+            
+            expensesList.innerHTML = '';
+            
+            let total = 0;
+            expenses.forEach(expense => {
+                total += expense.amount;
+                
+                const expenseItem = document.createElement('div');
+                expenseItem.className = 'expense-item';
+                expenseItem.innerHTML = `
+                    <div>
+                        <strong>${expense.description}</strong>
+                        <p>${expense.details} - ${expense.date}</p>
+                    </div>
+                    <div class="price">$${expense.amount}</div>
+                `;
+                expensesList.appendChild(expenseItem);
+            });
+            
+            expenseTotal.textContent = `Total: $${total}`;
+        }
+
+        // Sistema de taxis
+        function setupTaxiService() {
+            const taxiOptions = document.getElementById('taxi-options');
+            taxiOptions.innerHTML = '';
+            
+            taxiDrivers.forEach(driver => {
+                const taxiCard = document.createElement('div');
+                taxiCard.className = 'taxi-card';
+                taxiCard.innerHTML = `
+                    <div class="taxi-driver-avatar" style="background-image: url('${driver.avatar}')"></div>
+                    <h4>${driver.name}</h4>
+                    <p>${driver.age} años - ⭐ ${driver.rating}</p>
+                    <p><small>${driver.car}</small></p>
+                    <p class="license-info">Licencia: ${driver.license}</p>
+                    <div class="taxi-eta">${driver.eta}</div>
+                    <div class="price">$${driver.price}</div>
+                    <button class="btn btn-primary request-taxi-btn" style="margin-top: 10px;" data-driver="${driver.id}">
+                        <i class="fas fa-car"></i> Solicitar Taxi
+                    </button>
+                    <div class="service-status" style="display: none; margin-top: 10px;">
+                        <i class="fas fa-clock"></i>
+                        <span>Taxi en camino - Llegará en:</span>
+                        <span class="service-timer" id="taxi-timer-${driver.id}">${driver.eta}</span>
+                    </div>
+                `;
+                taxiOptions.appendChild(taxiCard);
+            });
+            
+            // Agregar event listeners a los botones de taxi
+            document.querySelectorAll('.request-taxi-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const driverId = parseInt(this.getAttribute('data-driver'));
+                    requestTaxi(driverId);
+                });
+            });
+        }
+
+        function requestTaxi(driverId) {
+            const driver = taxiDrivers.find(d => d.id === driverId);
+            if (!driver) return;
+            
+            const button = document.querySelector(`.request-taxi-btn[data-driver="${driverId}"]`);
+            const statusElement = button.parentElement.querySelector('.service-status');
+            
+            // Cambiar estado a solicitado
+            button.style.display = 'none';
+            statusElement.style.display = 'flex';
+            
+            // Iniciar temporizador CORREGIDO (minutos reales)
+            const timeRange = driver.eta.split('-');
+            const maxTime = parseInt(timeRange[1].replace(' min', '').trim());
+            let timeLeft = maxTime * 60; // Convertir a segundos
+            
+            taxiTimers[driverId] = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById(`taxi-timer-${driverId}`).textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(taxiTimers[driverId]);
+                    statusElement.innerHTML = '<i class="fas fa-check-circle" style="color: var(--success);"></i> <span>Taxi ha llegado</span>';
+                    
+                    // Agregar gasto
+                    addExpense('Servicio de Taxi', driver.price, `Conductor: ${driver.name}`);
+                    
+                    showNotification(`¡Tu taxi con ${driver.name} ha llegado!`);
+                    addNotification('Taxi Llegó', `Tu taxi con ${driver.name} ha llegado al hotel`);
+                }
+            }, 1000); // 1 segundo = 1 segundo real
+            
+            showNotification(`¡Taxi solicitado! ${driver.name} llegará en ${driver.eta}`);
+            addNotification('Taxi Solicitado', `Has solicitado un taxi con ${driver.name}. Llegará en ${driver.eta}`);
+        }
+
+        function updateOccupiedRoomScreen() {
+            if (!currentReservation) {
+                document.getElementById('current-reservation-info').innerHTML = '<p>No tienes una reserva activa actualmente.</p>';
+                document.getElementById('room-timer-container').style.display = 'none';
+                document.getElementById('expense-total').textContent = 'Total: $0';
+                return;
+            }
+            
+            document.getElementById('current-reservation-info').innerHTML = `
+                <p><strong>Hotel:</strong> ${currentReservation.hotel}</p>
+                <p><strong>Habitación:</strong> ${currentReservation.room}</p>
+                <p><strong>Huésped:</strong> ${currentReservation.guestName}</p>
+                <p><strong>Check-in:</strong> ${currentReservation.checkin}</p>
+                <p><strong>Check-out:</strong> ${currentReservation.checkout}</p>
+                <p><strong>Días de estancia:</strong> ${currentReservation.days}</p>
+                <p><strong>Costo por noche:</strong> $${currentReservation.roomPrice}</p>
+                ${currentReservation.specialRequests ? `<p><strong>Solicitudes especiales:</strong> ${currentReservation.specialRequests}</p>` : ''}
+            `;
+            
+            document.getElementById('room-timer-container').style.display = 'block';
+            
+            // Configurar servicios y taxis
+            setupHotelServices();
+            setupTaxiService();
+            updateExpensesDisplay();
+        }
+
+        // Mostrar/ocultar opciones de taxi
+        document.getElementById('show-taxi-btn').addEventListener('click', function() {
+            const taxiOptions = document.getElementById('taxi-options');
+            if (taxiOptions.style.display === 'none' || taxiOptions.style.display === '') {
+                taxiOptions.style.display = 'grid';
+                this.innerHTML = '<i class="fas fa-times"></i> Ocultar Taxis';
+            } else {
+                taxiOptions.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-taxi"></i> Solicitar Taxi';
+            }
+        });
+
+        // CORRECCIÓN: Sistema de pedidos de comida - Botón "Ver Menú" ahora funciona
+        document.addEventListener('click', function(e) {
+            // Detectar clics en botones "Ver Menú"
+            if (e.target.classList.contains('view-menu-btn') || e.target.closest('.view-menu-btn')) {
+                const button = e.target.classList.contains('view-menu-btn') ? e.target : e.target.closest('.view-menu-btn');
+                const restaurantId = button.getAttribute('data-restaurant');
+                currentRestaurant = restaurantId;
+                
+                // Ocultar todos los menús
+                document.querySelectorAll('.menu-container').forEach(menu => {
+                    menu.style.display = 'none';
+                });
+                
+                // Mostrar el menú del restaurante seleccionado
+                const menuElement = document.getElementById(`menu-${restaurantId}`);
+                if (menuElement) {
+                    menuElement.style.display = 'block';
+                    document.getElementById('order-process').style.display = 'block';
+                    
+                    // Generar opciones de hotel
+                    const hotelSelection = document.getElementById('hotel-selection');
+                    hotelSelection.innerHTML = '';
+                    
+                    Object.keys(hotelsData).forEach(hotelId => {
+                        const hotel = hotelsData[hotelId];
+                        const hotelOption = document.createElement('div');
+                        hotelOption.className = 'hotel-option';
+                        hotelOption.innerHTML = `
+                            <h4>${hotel.name}</h4>
+                            <p>${hotel.rooms.length} habitaciones</p>
+                        `;
+                        hotelOption.addEventListener('click', function() {
+                            document.querySelectorAll('.hotel-option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            this.classList.add('selected');
+                            selectedHotelForOrder = hotelId;
+                            updateDeliveryTimer();
+                        });
+                        hotelSelection.appendChild(hotelOption);
+                    });
+                    
+                    // Si hay una reserva activa, seleccionar automáticamente ese hotel
+                    if (currentReservation) {
+                        const currentHotelName = currentReservation.hotel;
+                        Object.keys(hotelsData).forEach(hotelId => {
+                            if (hotelsData[hotelId].name === currentHotelName) {
+                                selectedHotelForOrder = hotelId;
+                                document.querySelectorAll('.hotel-option').forEach(opt => {
+                                    if (opt.querySelector('h4').textContent === currentHotelName) {
+                                        opt.classList.add('selected');
+                                    }
+                                });
+                            }
+                        });
+                    }
+                    
+                    // Generar opciones de repartidor (solo jóvenes de 20-30 años)
+                    const deliverySelection = document.getElementById('delivery-selection');
+                    deliverySelection.innerHTML = '';
+                    
+                    deliveryPeople.forEach(delivery => {
+                        const deliveryOption = document.createElement('div');
+                        deliveryOption.className = 'delivery-option';
+                        deliveryOption.innerHTML = `
+                            <div class="delivery-avatar" style="background-image: url('${delivery.avatar}')"></div>
+                            <h4>${delivery.name}</h4>
+                            <p>${delivery.age} años - ⭐ ${delivery.rating}</p>
+                            <p><small>${delivery.description}</small></p>
+                        `;
+                        deliveryOption.addEventListener('click', function() {
+                            document.querySelectorAll('.delivery-option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            this.classList.add('selected');
+                            selectedDelivery = delivery.id;
+                            updateDeliveryTimer();
+                        });
+                        deliverySelection.appendChild(deliveryOption);
+                    });
+                    
+                    // Desplazar automáticamente al menú
+                    menuElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    showNotification(`Mostrando menú de ${restaurantId}`);
+                }
+            }
+        });
+
+        function updateDeliveryTimer() {
+            if (!selectedHotelForOrder || !selectedDelivery) return;
+            
+            // Calcular tiempo basado en el restaurante y repartidor seleccionados
+            const delivery = deliveryPeople.find(d => d.id === selectedDelivery);
+            let baseTime = delivery.deliveryTime; // Tiempo base del repartidor
+            
+            // Ajustar según el restaurante
+            if (currentRestaurant === 'casona') baseTime += 5;
+            if (currentRestaurant === 'birrieria') baseTime += 10;
+            if (currentRestaurant === 'allende') baseTime += 5;
+            if (currentRestaurant === 'grande') baseTime += 8;
+            if (currentRestaurant === 'burrita') baseTime -= 3;
+            
+            // Iniciar o reiniciar el temporizador CORREGIDO (minutos reales)
+            if (timerInterval) clearInterval(timerInterval);
+            
+            let timeLeft = baseTime * 60; // Convertir a segundos
+            
+            const timerElement = document.getElementById('delivery-timer');
+            const deliveryInfo = document.getElementById('delivery-info');
+            
+            deliveryInfo.textContent = `Repartidor: ${delivery.name} | Hotel: ${hotelsData[selectedHotelForOrder].name} | Tiempo estimado: ${baseTime} min`;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = '¡Llegó!';
+                    return;
+                }
+            }, 1000); // 1 segundo = 1 segundo real
+        }
+
+        document.getElementById('confirm-order').addEventListener('click', function() {
+            if (cart.length === 0) {
+                showNotification('Tu carrito está vacío. Agrega algunos productos primero.');
+                return;
+            }
+            
+            if (!selectedHotelForOrder) {
+                showNotification('Por favor selecciona un hotel para la entrega.');
+                return;
+            }
+            
+            if (!selectedDelivery) {
+                showNotification('Por favor selecciona un repartidor.');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const delivery = deliveryPeople.find(d => d.id === selectedDelivery);
+            const hotel = hotelsData[selectedHotelForOrder];
+            
+            // Agregar gasto de comida
+            addExpense('Comida a domicilio', total, `Restaurante: ${currentRestaurant}`);
+            
+            showNotification(`¡Pedido confirmado! Total: $${total}. Se entregará en ${hotel.name} por ${delivery.name}`);
+            
+            // Agregar notificación
+            addNotification('Pedido Confirmado', `Tu pedido de comida ha sido confirmado. Total: $${total}. Se entregará en ${hotel.name}`);
+            
+            // Limpiar carrito y selecciones
+            cart = [];
+            updateCart();
+            selectedHotelForOrder = null;
+            selectedDelivery = null;
+            document.getElementById('cart').classList.remove('active');
+            
+            // Limpiar selecciones visuales
+            document.querySelectorAll('.hotel-option, .delivery-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Detener temporizador
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                document.getElementById('delivery-timer').textContent = '--:--';
+                document.getElementById('delivery-info').textContent = 'Repartidor: - | Hotel: -';
+            }
+        });
+
+        // Sistema de carrito
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-to-cart') || e.target.closest('.add-to-cart')) {
+                const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.closest('.add-to-cart');
+                const itemName = button.getAttribute('data-name');
+                const itemPrice = parseInt(button.getAttribute('data-price'));
+                
+                cart.push({ name: itemName, price: itemPrice });
+                updateCart();
+                
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                button.style.background = '#27ae60';
+                
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-plus"></i>';
+                    button.style.background = '';
+                }, 1000);
+                
+                showNotification(`¡${itemName} agregado al carrito!`);
+            }
+        });
+        
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p>$${item.price}</p>
+                    </div>
+                    <button class="remove-item" data-name="${item.name}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartCount.textContent = cart.length;
+            cartTotal.textContent = total;
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemName = this.getAttribute('data-name');
+                    removeFromCart(itemName);
+                });
+            });
+        }
+        
+        function removeFromCart(itemName) {
+            cart = cart.filter(item => item.name !== itemName);
+            updateCart();
+            showNotification(`¡${itemName} eliminado del carrito!`);
+        }
+        
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+        }
+        
+        document.getElementById('cart-toggle').addEventListener('click', function() {
+            document.getElementById('cart').classList.toggle('active');
+        });
+        
+        // Mostrar repartidores (solo jóvenes de 20-30 años)
+        function showDeliveryPeople() {
+            const deliveryList = document.getElementById('delivery-people-list');
+            deliveryList.innerHTML = '';
+            
+            deliveryPeople.forEach(delivery => {
+                const deliveryCard = document.createElement('div');
+                deliveryCard.className = 'delivery-card';
+                deliveryCard.innerHTML = `
+                    <div class="delivery-avatar" style="background-image: url('${delivery.avatar}')"></div>
+                    <h3>${delivery.name}</h3>
+                    <p>${delivery.age} años</p>
+                    <div class="delivery-rating">
+                        ${'⭐'.repeat(Math.floor(delivery.rating))} ${delivery.rating}
+                    </div>
+                    <p><small>${delivery.description}</small></p>
+                    <p><strong>Tiempo estimado: ${delivery.deliveryTime} min</strong></p>
+                    <button class="btn btn-primary select-delivery-btn" style="margin-top: 15px;" data-id="${delivery.id}">
+                        <i class="fas fa-check"></i> Seleccionar
+                    </button>
+                `;
+                deliveryList.appendChild(deliveryCard);
+            });
+            
+            // Agregar event listeners a los botones de selección
+            document.querySelectorAll('.select-delivery-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const deliveryId = parseInt(this.getAttribute('data-id'));
+                    const delivery = deliveryPeople.find(d => d.id === deliveryId);
+                    showNotification(`Has seleccionado a ${delivery.name} como tu repartidor. Tiempo estimado: ${delivery.deliveryTime} min`);
+                    addNotification('Repartidor Seleccionado', `Has seleccionado a ${delivery.name} como tu repartidor. Tiempo estimado: ${delivery.deliveryTime} min`);
+                });
+            });
+        }
+        
+        // Navegación entre pantallas
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                
+                const screenId = this.getAttribute('data-screen');
+                document.getElementById(screenId).classList.add('active');
+                
+                // Si es la pantalla de repartidores, cargarlos
+                if (screenId === 'delivery') {
+                    showDeliveryPeople();
+                }
+                
+                // Si es la pantalla de habitación ocupada, actualizar la información
+                if (screenId === 'occupied') {
+                    updateOccupiedRoomScreen();
+                }
+            });
+        });
+        
+        document.getElementById('explore-btn').addEventListener('click', function() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-screen') === 'hotel-list') {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+                if (screen.id === 'hotel-list') {
+                    screen.classList.add('active');
+                }
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Establecer fechas mínimas para los inputs de fecha
+            const today = new Date().toISOString().split('T')[0];
+            if (document.getElementById('checkin-date')) {
+                document.getElementById('checkin-date').min = today;
+            }
+            if (document.getElementById('checkout-date')) {
+                document.getElementById('checkout-date').min = today;
+            }
+            
+            // Inicializar pantalla de habitación ocupada
+            updateOccupiedRoomScreen();
+        });
+    </script>
+</body>
+</html>
